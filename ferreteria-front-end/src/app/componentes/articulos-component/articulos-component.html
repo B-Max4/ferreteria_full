@@ -1,0 +1,28 @@
+<p>Lista articulos</p>
+
+<table class="table table-striped">
+  <thead class="thead-dark">
+    <tr>
+      <th scope="col">Nombre</th>
+      <th scope="col">Precio</th>
+      <th scope="col">Existencia</th>
+      <th scope="col">Botones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let art of articulos()">
+      <td>{{ art.nombrearticulo }}</td>
+      <td>{{ art.precio }}</td>
+      <td>{{ art.existencia }}</td>
+      <td>
+        <button [disabled]="!art.id" (click)="Actualizar(art.id!)" class="btn btn-warning">
+          Editar
+        </button>
+        <button [disabled]="!art.id" (click)="Eliminar(art.id!)" class="btn btn-danger">
+          Eliminar
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
